@@ -4,6 +4,7 @@ android {
     namespace "com.termux.api"
 
     compileSdk project.properties.compileSdkVersion.toInteger()
+    buildToolsVersion "37.0.0"
     def appVersionName = System.getenv("TERMUX_API_APP__BUILD__APP_VERSION_NAME") ?: ""
     def apkVersionTag = System.getenv("TERMUX_API_APP__BUILD__APK_VERSION_TAG") ?: ""
 

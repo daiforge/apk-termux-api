@@ -41,12 +41,14 @@ android {
         targetCompatibility JavaVersion.VERSION_11
     }
 
-    applicationVariants.all { variant ->
-        variant.outputs.all { output ->
-            outputFileName = new File("termux-api-app_" +
-                    (apkVersionTag ? apkVersionTag : "v" + versionName + "+" + variant.buildType.name) + ".apk")
+androidComponents {
+    onVariants(selector().all()) { variant ->
+        variant.outputs.each { output ->
+            output.outputFileName.set("termux-api-app_" +
+                    (apkVersionTag ? apkVersionTag : "v" + output.versionName.get() + "+" + variant.buildType) + ".apk")
         }
     }
+}
 
     packagingOptions {
         // Remove terminal-emulator and termux-shared JNI libs added via termux-shared dependency

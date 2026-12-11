@@ -1,17 +1,21 @@
 apply plugin: 'com.android.application'
 
-android {
-    namespace "com.termux.api"
+def compileSdkValue = providers.gradleProperty("compileSdkVersion").get().toInteger()
+def minSdkValue = providers.gradleProperty("minSdkVersion").get().toInteger()
+def targetSdkValue = providers.gradleProperty("targetSdkVersion").get().toInteger()
 
-    compileSdk project.properties.compileSdkVersion.toInteger()
+android {
+    namespace = "com.termux.api"
+
+    compileSdk = compileSdkValue
     buildToolsVersion "37.0.0"
     def appVersionName = System.getenv("TERMUX_API_APP__BUILD__APP_VERSION_NAME") ?: ""
     def apkVersionTag = System.getenv("TERMUX_API_APP__BUILD__APK_VERSION_TAG") ?: ""
 
     defaultConfig {
         applicationId "com.termux.api"
-        minSdk project.properties.minSdkVersion.toInteger()
-        targetSdk project.properties.targetSdkVersion.toInteger()
+        minSdk = minSdkValue
+        targetSdk = targetSdkValue
         versionCode 1004
         versionName "0.54.1"
 
@@ -27,7 +31,7 @@ android {
     buildTypes {
         release {
             minifyEnabled true
-            shrinkResources false // Reproducible builds
+            shrinkResources = false // Reproducible builds
             proguardFiles getDefaultProguardFile("proguard-android-optimize.txt"), "proguard-rules.pro"
         }
 
@@ -35,7 +39,7 @@ android {
 
     compileOptions {
         // Flag to enable support for the new language APIs
-        coreLibraryDesugaringEnabled true
+        coreLibraryDesugaringEnabled = true
 
         sourceCompatibility JavaVersion.VERSION_11
         targetCompatibility JavaVersion.VERSION_11

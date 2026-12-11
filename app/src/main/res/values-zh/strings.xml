@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <!-- 产品名、包名、命令、参数、文件路径和技术标识保持原样，避免影响兼容性。 -->
+    <string name="app_name">Termux:API</string>
+    <string name="share_file_chooser_title">分享至</string>
+    <string name="grant_permission">授予权限</string>
+    <string name="keep_alive_service">此服务会在后台保持 Termux:API 运行，以便 termux-* 命令更快启动。</string>
+    <string name="permission_description">此应用需要以下权限：\n</string>
+
+    <string name="plugin_info">Termux:API 是 Termux 应用的插件，用于执行 termux-api 软件包中的命令。
+        更多信息请查看 Termux 应用 GitHub：%1$s、Termux:API 应用 GitHub：%2$s，以及 %3$s 软件包 GitHub：%4$s。
+
+        \n\nTermux:API 应用需要安装 `%3$s` apt 软件包才能正常工作。
+        运行 `pkg install %3$s` 即可安装。
+
+        \n\n请注意：如果 Termux:API 应用频繁崩溃，Android 可能会将其标记为异常进程。
+        此时需要手动重新打开一次此应用，之后 API 命令才能恢复工作，否则相关命令可能会一直等待。
+
+        \n\n重新启动 Termux 应用时，可能会显示此前发生的崩溃报告。</string>
+
+    <string name="msg_battery_optimization_not_disabled_warning">建议关闭 Android 对 Termux:API 应用的电池优化，以便 termux-api 脚本在应用未能自动启动时，可以从后台启动它。
+        请放心，这不会明显增加耗电量；此应用目前只会在 termux-api 脚本调用时执行命令。
+        更多信息请查看：
+        https://developer.android.com/about/versions/oreo/background 和
+        https://developer.android.com/guide/components/foreground-services#background-start-restrictions。
+
+        \n\n还可以访问 https://dontkillmyapp.com 了解各厂商的后台进程清理机制。
+        根据设备厂商的不同，可能还需要为此应用开启“自启动”、关闭 DuraSpeed，或允许“后台运行时显示弹出窗口”等设置。</string>
+    <string name="action_disable_battery_optimizations">关闭电池优化</string>
+
+    <string name="msg_display_over_other_apps_permission_not_granted_warning">需要授予 Termux:API“显示在其他应用上层”权限，才能从后台启动前台界面。
+        更多信息请查看：https://developer.android.com/guide/components/activities/background-starts。</string>
+    <string name="action_grant_display_over_other_apps_permission">授予悬浮窗权限</string>
+
+    <string name="msg_change_launcher_activity_state_info">Termux:API 正常运行并不要求启用启动器活动或显示桌面图标。你可以选择关闭启动器活动；如有需要，也可以之后从主活动重新启用。
+
+        \n\n启动器活动是当前应用主活动的一个别名。即使关闭启动器活动，主活动仍然可以打开。
+        如果你安装的 Termux 版本支持此功能，可以在 `Termux 应用设置` -> `Termux:API` -> `打开应用` 中启动。
+        否则，可以在 Termux 应用中运行命令 `am start "%1$s/%2$s"` 打开。
+
+        \n\n请注意：在某些设备上，关闭启动器活动后，部分 API 可能无法正常工作。</string>
+
+    <string name="action_already_granted">已授予</string>
+    <string name="action_already_disabled">已关闭</string>
+    <string name="action_info">信息</string>
+    <string name="action_settings">设置</string>
+
+    <string name="sets__root___val__activity_title">设置</string>
+    <string name="sets__termux_api_app___val__title">Termux:API</string>
+    <string name="sets__termux_api_app___val__summary">Termux:API 应用的偏好设置</string>
+
+    <string name="prefs__app___prefs__debugging___val__title">调试</string>
+    <string name="prefs__app___prefs__debugging___val__summary">调试相关设置</string>
+    <string name="termux_debugging_preferences_title">调试</string>
+    <string name="termux_debugging_preferences_summary">调试相关设置</string>
+    <string name="prefs__app___prefs__debugging___cat__logger___val__title">日志记录</string>
+    <string name="prefs__app___prefs__debugging___key__log_level___val__title">日志级别</string>
+
+    <string name="link__about___val__title">关于</string>
+    <string name="link__donate___val__title">捐赠</string>
+
+    <!-- 覆盖 termux-shared 中由本应用界面使用的可见文字。 -->
+    <string name="action_enable_launcher_icon">启用桌面图标</string>
+    <string name="action_disable_launcher_icon">禁用桌面图标</string>
+    <string name="msg_enabling_launcher_icon">正在启用 %1$s 应用的桌面图标</string>
+    <string name="msg_disabling_launcher_icon">正在禁用 %1$s 应用的桌面图标</string>
+    <string name="log_level_title">日志级别</string>
+    <string name="log_level_off">关闭</string>
+    <string name="log_level_normal">普通</string>
+    <string name="log_level_debug">调试</string>
+    <string name="log_level_verbose">详细</string>
+    <string name="log_level_unknown">未知</string>
+    <string name="log_level_value">Logcat 日志级别已设置为“%1$s”</string>
+    <string name="title_report_text">报告内容</string>
+    <string name="title_share_with">分享至</string>
+    <string name="title_open_url_with">打开链接的应用</string>
+    <string name="action_yes">是</string>
+    <string name="action_no">否</string>
+    <string name="action_copy">复制</string>
+    <string name="action_share">分享</string>
+    <string name="action_cancel">取消</string>
+    <string name="action_save_to_file">保存到文件</string>
+</resources>
